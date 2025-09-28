@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — Feeding Advisor{% endblock %}
+{% block content %}
+<!-- FEEDING ADVISOR -->
+<section class="section-band" id="feeding">
+  <section class="dv-wrap">
+    <div class="dv-panel dv-gap">
+      <h2>Smart Feeding Advisor</h2>
+
+      <form class="feed-form" onsubmit="event.preventDefault(); calculateFeed();">
+        <div class="field">
+          <label for="animalType">Select Animal</label>
+          <select id="animalType" required>
+            <option value="">-- Select --</option>
+            <option value="Cow">Cow</option>
+            <option value="Goat">Goat</option>
+            <option value="Sheep">Sheep</option>
+            <option value="Pig">Pig</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Horse">Horse</option>
+            <option value="Buffalo">Buffalo</option>
+            <option value="Camel">Camel</option>
+            <option value="Rabbit">Rabbit</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Age (years)</label>
+          <input type="number" id="age" min="0" step="0.1" placeholder="e.g., 2.5" required>
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" min="0" step="0.1" placeholder="e.g., 350" required>
+        </div>
+
+        <div class="field">
+          <label for="activity">Activity Level</label>
+          <select id="activity">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Get Feeding Advice</button>
+          <div id="feedingResult" class="feed-result" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</section>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — Features{% endblock %}
+{% block content %}
+<section class="dv-wrap">
+  <div class="dv-panel">
+    <h2 id="featuresTitle"></h2>
+
+    <div class="features-container">
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-stethoscope"></i>
+        <h3>AI Disease Detection</h3>
+        <p>Detect animal diseases quickly with AI image analysis.</p>
+        <a href="{{ url_for('detect_form') }}">Let's Detect</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-robot"></i>
+        <h3>AI Vet Chatbot</h3>
+        <p>Ask clinic info, schedules, and general guidance.</p>
+        <a href="/vetgpt">Talk To VetGPT</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-qrcode"></i>
+        <h3>QR Code Pet Tag</h3>
+        <p>Digital ID for your animals.</p>
+        <a href="/qr">Open QR Page</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-utensils"></i>
+        <h3>Smart Feeding Advisor</h3>
+        <p>Daily food chart based on age, weight, and activity.</p>
+        <a href="{{ url_for('feeding_page') }}">See in Action</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Heat Cycle & Breeding Alert</h3>
+        <p>AI predicts optimal breeding windows and reminders.</p>
+        <a href="{{ url_for('how') }}">See in Action</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-comments"></i>
+        <h3>DailyVet Messenger System</h3>
+        <p>Chat with vets and the community for quick tips.</p>
+        <a href="{{ url_for('messenger') }}">See in Action</a>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-phone-alt"></i>
+        <h3>Emergency Rural Vet Call</h3>
+        <p>Quick offline alerts and contact directory.</p>
+        <p style="margin-top:8px;">Phone: +88012345678<br>Email: test@vet.bd.com</p>
+      </div>
+
+      <div class="feature-card dv-hover-raise">
+        <i class="fas fa-users"></i>
+        <h3>Community + Marketplace</h3>
+        <p>Share experiences & buy/sell animal essentials.</p>
+        <a href="{{ url_for('how') }}">See in Action</a>
+      </div>
+    </div>
+
+<!--    <a id="featuresBackBtn" href="{{ url_for('home') }}" class="btn"></a>-->
+  </div>
+</section>
+{% endblock %}

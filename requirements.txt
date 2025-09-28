@@ -1,0 +1,24 @@
+# Core web framework
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+
+# Database migrations (if you use flask db init / migrate / upgrade)
+Flask-Migrate==4.0.7
+
+# QR code generation
+qrcode==7.4.2
+Pillow==10.4.0   # required for QR image saving
+
+# HTTP requests to external APIs (HuggingFace, AnimalDetect, etc.)
+requests==2.32.3
+
+# Optional: load secrets like HF_TOKEN from .env file
+python-dotenv==1.0.1
+
+
+Werkzeug>=3.0.0
+
+opencv-python>=4.9.0
+opencv-python-headless>=4.8
+gunicorn>=21.2

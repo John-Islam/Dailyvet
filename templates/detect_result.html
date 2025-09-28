@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — Detection Result{% endblock %}
+{% block content %}
+<section class="dv-wrap">
+  <div class="dv-panel dv-gap">
+    <h1>Detection Result</h1>
+
+    {% if error %}
+      <div class="dv-error">{{ error }}</div>
+    {% endif %}
+
+    {% if image_url %}
+      <div class="dv-result-img">
+        <img src="{{ image_url }}" alt="Result" style="max-width:100%;height:auto;border-radius:8px;">
+      </div>
+    {% endif %}
+
+    {% set list1 = items %}
+    {% set list2 = annotations if annotations is defined else None %}
+    {% set list3 = detections if detections is defined else None %}
+    {% set list4 = predictions if predictions is defined else None %}
+    {% set all_items = list1 or list2 or list3 or list4 %}
+
+    {% if all_items %}
+      <h3>Findings</h3>
+      <ul>
+        {% for it in all_items %}
+          <li>
+            {{ it.get('label') or it.get('class') or it.get('name') or 'Unknown' }}
+            {% if it.get('confidence') is not none %}
+              — {{ '%.2f'|format(it.get('confidence')) }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No detections returned.</p>
+    {% endif %}
+
+<!--    {% if info %}-->
+<!--      <details>-->
+<!--        <summary>Info</summary>-->
+<!--        <pre style="white-space:pre-wrap">{{ info | tojson(indent=2) }}</pre>-->
+<!--      </details>-->
+<!--    {% endif %}-->
+
+<!--    {% if raw_json %}-->
+<!--      <details>-->
+<!--        <summary>Raw JSON</summary>-->
+<!--        <pre style="white-space:pre-wrap">{{ raw_json | tojson(indent=2) }}</pre>-->
+<!--      </details>-->
+<!--    {% endif %}-->
+
+    <p style="margin-top:16px;"><a href="{{ url_for('detect_form') }}" class="btn">← New Scan</a></p>
+  </div>
+</section>
+{% endblock %}

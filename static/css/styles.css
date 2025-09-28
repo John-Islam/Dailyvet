@@ -1,0 +1,1003 @@
+/* Base & Layout */
+
+/* Optional: color tokens to match your theme */
+:root{
+  --accent:#22c55e;
+  --accent2:#16a34a;
+}
+
+/* Let links look nicer on light cards */
+.card a { color:#4a90e2; text-decoration:none; }
+.card a:hover { text-decoration:underline; }
+
+body {font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#f4f4f4;}
+nav {background:#333; padding:15px 30px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:1000;}
+.nav-left {display:flex; align-items:center;}
+#logoSpace {width:80px; height:80px; margin-right:20px;}
+#logoSpace img {width:100%; height:100%; object-fit:contain;}
+.nav-left a {color:#fff; margin-right:15px; text-decoration:none; font-weight:600; font-size:16px; transition:.3s;}
+.nav-left a:hover {color:#a0d468;}
+#languageSelect {margin-left:20px; padding:6px; font-weight:600; border-radius:4px; border:none; font-size:16px; cursor:pointer;}
+
+.hero {position:relative; color:#fff; text-align:center; min-height:70vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; overflow:hidden;}
+.hero img.cover {position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; opacity:.5;}
+.hero h1 {color : #67C090  ; font-family:'Roboto Slab',serif; font-size:3em; margin:0; animation:fadeInDown 1s ease forwards;}
+.hero p {color:#175752 ;font-size:1.5em; margin-top:10px; animation:fadeInUp 1s ease forwards;}
+
+.cta-btn {background:#a0d468; color:#fff; padding:12px 28px; text-decoration:none; border-radius:6px; font-weight:bold; margin-top:20px; display:inline-block; transition:.3s;}
+.cta-btn:hover {background:#86c948;}
+
+.intro,.features,.howitworks,.demo,#about,#messenger,#feeding {max-width:900px; margin:0 auto; padding:50px 20px; text-align:center;}
+
+.features-container {display:flex; flex-wrap:wrap; justify-content:center;}
+.feature-card {border:1px solid #ddd; margin:20px; padding:20px; border-radius:12px; width:250px; background:#fff; box-shadow:0 4px 8px rgba(0,0,0,0.1); transition:.3s; text-align:center;}
+.feature-card:hover {box-shadow:0 8px 16px rgba(0,0,0,0.2); transform:translateY(-5px);}
+.feature-card i {font-size:2.5em; color:#a0d468; margin-bottom:10px; transition:.3s;}
+.feature-card:hover i {color:#86c948; transform:scale(1.2);}
+.feature-card a {text-decoration:none; color:#4a90e2; font-weight:bold; display:block; margin-top:10px;}
+
+button {display:block; margin:20px auto 30px auto; padding:12px 24px; cursor:pointer; border:none; border-radius:6px; background:#4a90e2; color:#fff; font-weight:bold; transition:.3s;}
+button:hover {background:#3a78c2;}
+
+footer {background:#333; color:#fff; padding:25px 20px; text-align:center;}
+footer a {color:#fff; margin:0 10px; text-decoration:none; font-weight:600;}
+
+@media(max-width:768px){.feature-card{width:90%; margin:10px auto; display:block;}}
+
+/* Animations */
+@keyframes fadeInDown{from{opacity:0; transform:translateY(-30px);}to{opacity:1; transform:translateY(0);}}
+@keyframes fadeInUp{from{opacity:0; transform:translateY(30px);}to{opacity:1; transform:translateY(0);}}
+
+/* Messenger */
+.messenger-box {max-width:700px; margin:0 auto; border:1px solid #ddd; border-radius:10px; background:#fff; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.messenger-header {background:#4a90e2; color:#fff; padding:15px; font-weight:bold; text-align:left;}
+.messenger-messages {height:300px; overflow-y:auto; padding:15px; background:#f9f9f9;}
+.msg {margin:8px 0; padding:10px; border-radius:8px; max-width:70%;}
+.msg.me {background:#4a90e2; color:#fff; margin-left:auto;}
+.msg.them {background:#eee; color:#333; margin-right:auto;}
+
+
+/* VetGPT Form */
+#vetgptForm {
+  width: 100%;              /* 👈 span the entire page width */
+  display: flex;            /* align input + button in one row */
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;   /* include padding in width */
+}
+
+/* Chat Interface */
+.chat-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;               /* fixed height for demo */
+  background: #fff;
+}
+.chat-input {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+.chat-input input {
+  flex: 1;                       /* takes remaining space */
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  margin-right: 10px;
+}
+
+.chat-input button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chat-input button:hover {
+  background: #3a92c2;
+}
+
+/* ===== DailyVet – Green Glass Navbar ===== */
+:root{
+  --dv-bg:#f8fafc;            /* light background */
+  --dv-card:rgba(255,255,255,.65);
+  --dv-border:rgba(0,0,0,.08);
+  --dv-text:#1e293b;          /* slate-800 */
+  --dv-link:#334155;          /* slate-700 */
+  --dv-link-hover:#0f172a;    /* slate-900 */
+  --dv-accent:#a0d468;        /* green-400 */
+  --dv-accent-2:#86c948;      /* green-500 */
+}
+
+.dv-nav{
+  position:sticky; top:0; z-index:1000;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(248,250,252,.85));
+  border-bottom:1px solid var(--dv-border);
+  color:var(--dv-text);
+  overflow:visible;
+  animation: dvFadeDown .45s ease both;
+}
+
+.dv-nav__glow{
+  position:absolute; inset:0 -1px auto -1px; height:2px;z-index: 0;
+  background: linear-gradient(90deg, transparent, var(--dv-accent), var(--dv-accent-2), transparent);
+  filter: blur(1px); opacity:.8;
+}
+
+.dv-nav__inner{
+  max-width:1200px; margin:0 auto; padding:10px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+
+/* Brand */
+.dv-brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--dv-text); }
+.dv-logo{ width:42px; height:42px; border-radius:12px; overflow:hidden;
+  background: radial-gradient(60% 60% at 30% 30%, rgba(160,212,104,.25), rgba(255,255,255,.05));
+  border:1px solid var(--dv-border); box-shadow:0 8px 24px rgba(0,0,0,.12) inset;
+}
+.dv-logo img{ width:100%; height:100%; object-fit:contain; transform: scale(1.06); }
+.dv-brand-text{ font-weight:700; letter-spacing:.2px }
+
+/* Links (desktop) */
+.dv-links{
+  position:relative; list-style:none; display:flex; gap:8px; margin:0; padding:6px;
+  background:var(--dv-card); border:1px solid var(--dv-border); border-radius:999px;
+    z-index: 1;
+}
+.dv-link{
+  position:relative; display:inline-block; z-index: 2;
+  padding:10px 14px; border-radius:999px; text-decoration:none;
+  color:var(--dv-link); font-weight:600; transition: color .25s ease;
+}
+.dv-link:hover{ color:var(--dv-link-hover); }
+
+/* Hover underline with animated green gradient */
+.dv-link::after{
+  content:""; position:absolute; left:50%; bottom:6px; width:0; height:2px; z-index: 3;
+  border-radius:2px;
+  background: linear-gradient(270deg, var(--dv-accent), var(--dv-accent-2), #6bbf59, var(--dv-accent));
+  background-size: 300% 300%;
+  animation: dvGradientShift 6s ease infinite;
+  transform:translateX(-50%); transition:width .25s ease;
+}
+.dv-link:hover::after{ width:60%; }
+
+/* Active pill with breathing green gradient */
+.dv-active-pill{
+  position:absolute; top:50%; left:0; width:0; height:32px;
+  transform:translateY(-50%);
+  border-radius:999px; pointer-events:none;
+      z-index: 0;              /* pill behind everything */
+  /* optional: make pill a bit lighter if still looks heavy */
+  opacity: 0.9;
+
+  background: linear-gradient(270deg, var(--dv-accent), var(--dv-accent-2), #6bbf59, var(--dv-accent));
+  background-size:300% 300%;
+  border:1px solid rgba(134,201,72,.35);
+  box-shadow:0 6px 20px rgba(160,212,104,.25);
+
+  animation: dvGradientShift 6s ease infinite;
+  transition: all .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Actions */
+.dv-actions{ display:flex; align-items:center; gap:10px; }
+
+/* Pretty select */
+.dv-select-wrap{ position:relative; }
+.dv-select-wrap select{
+  appearance:none; background:var(--dv-card); color:var(--dv-text);
+  border:1px solid var(--dv-border); padding:8px 34px 8px 12px; border-radius:10px; font-weight:600;
+}
+.dv-caret{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent;
+  border-top:7px solid var(--dv-link); opacity:.7;
+}
+
+/* Burger */
+.dv-burger{ display:none; position:relative; width:44px; height:38px; border:none; border-radius:10px;
+  background:var(--dv-card); border:1px solid var(--dv-border); cursor:pointer;
+}
+.dv-burger span{
+  position:absolute; left:9px; right:9px; height:2px; background:var(--dv-link); border-radius:2px; transition: transform .25s, top .25s, opacity .25s;
+}
+.dv-burger span:nth-child(1){ top:11px; }
+.dv-burger span:nth-child(2){ top:18px; }
+.dv-burger span:nth-child(3){ top:25px; }
+.dv-burger.is-open span:nth-child(1){ top:18px; transform:rotate(45deg); }
+.dv-burger.is-open span:nth-child(2){ opacity:0; }
+.dv-burger.is-open span:nth-child(3){ top:18px; transform:rotate(-45deg); }
+
+/* Mobile sheet */
+.dv-mobile{
+  display:none; position: relative; left:0; right:0; top:100%;overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,245,249,.92));
+  border-bottom:1px solid var(--dv-border);
+  padding:14px 18px 22px; transform-origin: top; transform: scaleY(0.9);
+  opacity:0; pointer-events:none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.dv-mobile.is-open{ display:block; opacity:1; transform: scaleY(1); pointer-events:auto; }
+.dv-m-link{
+  display:block;position: relative; z-index: 2;  padding:12px 10px; margin:6px 0; color:var(--dv-link); text-decoration:none; font-weight:600;
+  background:rgba(255,255,255,.7); border:1px solid var(--dv-border); border-radius:12px;
+  transition: background .25s ease, color .25s ease, transform .1s ease;
+}
+.dv-m-link:hover{ color:var(--dv-link-hover); background:rgba(255,255,255,.85); transform: translateY(-1px); }
+
+/* Green glowing blob */
+.dv-blob{
+  position:absolute; top:-22px; right:18px; width:72px; height:72px; border-radius:50%; z-index: 0;
+  background:radial-gradient(35px 35px at 30% 30%, rgba(160,212,104,.65), rgba(134,201,72,.25), transparent);
+  filter: blur(18px); animation: dvFloat 5s ease-in-out infinite;
+}
+@keyframes dvFloat{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(6px) } }
+
+/* Animations */
+@keyframes dvGradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes dvFadeDown{ from{ opacity:0; transform: translateY(-8px) } to{ opacity:1; transform:none } }
+
+/* Responsive */
+@media (max-width: 960px){
+  .dv-links{ display:none; }
+  .dv-burger{ display:inline-block; }
+}
+
+/* =========================
+   DailyVet — Site-wide Theming
+   Mild animated gradient • Glassmorphism • Subtle noise • Dark mode
+   ========================= */
+
+/* Light theme tokens (match your green palette) */
+:root {
+  --bg: #f6f8fb;
+  --bg-strong: #ffffff;
+  --text: #1e293b;           /* slate-800 */
+  --text-soft: #334155;      /* slate-700 */
+  --muted: #64748b;          /* slate-500 */
+
+  --accent: #a0d468;         /* your green */
+  --accent-2: #86c948;       /* your green darker */
+  --accent-3: #6bbf59;       /* bridge green */
+
+  --panel: rgba(255,255,255,.65);
+  --panel-strong: rgba(255,255,255,.80);
+  --border: rgba(0,0,0,.08);
+
+  --card-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --inset: inset 0 1px 0 rgba(255,255,255,.35);
+  --noise-dot: rgba(30,41,59,.05);
+}
+
+/* Dark theme tokens */
+:root[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-strong: #0e172a;
+  --text: #e2e8f0;          /* slate-200 */
+  --text-soft: #cbd5e1;     /* slate-300 */
+  --muted: #94a3b8;         /* slate-400 */
+
+  --accent: #8dca57;        /* tuned for dark contrast */
+  --accent-2: #6bbf59;
+  --accent-3: #4da748;
+
+  --panel: rgba(15,20,30,.55);
+  --panel-strong: rgba(15,20,30,.75);
+  --border: rgba(255,255,255,.10);
+
+  --card-shadow: 0 12px 28px rgba(0,0,0,.35);
+  --inset: inset 0 1px 0 rgba(255,255,255,.06);
+  --noise-dot: rgba(255,255,255,.05);
+}
+
+/* ============ Global background with animated gradient + subtle noise ============ */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* animated gradient layer */
+body::before {
+  content: "";
+  position: fixed; inset: -10% -10% 0 -10%;
+  z-index: -2;
+  background-image:
+    radial-gradient(40% 60% at 15% 10%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 60%),
+    radial-gradient(45% 55% at 85% 20%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--bg-strong), var(--bg));
+  background-size: 160% 160%, 160% 160%, 100% 100%;
+  animation: dvBgDrift 18s ease-in-out infinite alternate;
+  filter: saturate(108%) blur(0.4px);
+}
+
+/* subtle noise texture */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 20%, var(--noise-dot) 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 80%, var(--noise-dot) 1px, transparent 1.6px);
+  background-size: 20px 20px, 24px 24px;
+  mix-blend-mode: overlay;
+  opacity: .65;
+}
+
+/* drift animation */
+@keyframes dvBgDrift {
+  0%   { background-position: 0% 0%, 100% 0%, 0% 0%; }
+  100% { background-position: 100% 60%, 0% 70%, 0% 0%; }
+}
+
+/* ============ Glass panels (apply to sections/cards) ============ */
+/* Add .dv-panel to any container/section you want glassmorphic */
+.dv-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* give breathing accent ring on hover for cards */
+.dv-hover-raise:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 20%, transparent);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* ============ Typography safety ============ */
+h1, h2, h3 { color: var(--text); }
+p, li, small, label { color: var(--text-soft); }
+a { color: color-mix(in srgb, var(--accent-2) 60%, var(--text)); }
+a:hover { color: var(--accent-3); }
+
+/* Hero text guard (ensures visibility over cover images) */
+.hero h1 { color: color-mix(in srgb, var(--accent) 55%, var(--text)); text-shadow: 0 1px 0 rgba(0,0,0,.05); }
+.hero p  { color: color-mix(in srgb, var(--accent-2) 35%, var(--text-soft)); }
+
+/* ============ Buttons / Inputs unified look ============ */
+.btn, .cta-btn, button {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent-2));
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  box-shadow: var(--inset), 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+:root[data-theme="dark"] .btn,
+:root[data-theme="dark"] .cta-btn,
+:root[data-theme="dark"] button {
+  filter: saturate(110%);
+}
+.btn:hover, .cta-btn:hover, button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--inset), 0 10px 24px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+input, select, textarea {
+  background: var(--panel-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+}
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 85%, transparent); }
+input:focus, select:focus, textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ============ Existing blocks re-skinned ============ */
+.intro, .features, .howitworks, .demo, #about, #messenger, #feeding {
+  background: transparent; /* keep structure */
+}
+.features-container .feature-card {
+  /* convert feature cards to glass */
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+.feature-card:hover i { color: var(--accent-2); }
+
+/* Messenger */
+.messenger-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+.messenger-header {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent-2));
+}
+.msg.me { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+.msg.them { background: color-mix(in srgb, var(--bg-strong) 85%, transparent); }
+
+/* Footer */
+footer {
+  background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+/* ============ Animated accents reused (underline/pill) ============ */
+@keyframes dvGradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* If you already added navbar animations, they’ll keep working. This ensures
+   other gradient accents use the same green ramp for coherence. */
+.dv-acc-gradient {
+  background: linear-gradient(270deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  background-size: 300% 300%;
+  animation: dvGradientShift 8s ease infinite;
+}
+
+/* ============ Utility spacing for panels ============ */
+.dv-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px; }
+.dv-gap { display: grid; gap: 22px; }
+
+/* Smooth theme transitions */
+* { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+/* ===== Copilot-inspired makeover ===== */
+
+/* HERO shell */
+.copilot-hero {
+  position: relative;
+  min-height: 76vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate; /* keeps background layers behind content */
+}
+
+/* Background layers (animated gradient + soft grid + spotlight) */
+.copilot-bg {
+  position: absolute; inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 600px at 20% 0%,
+      color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 80% 10%,
+      color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--bg-strong), var(--bg));
+  filter: saturate(110%);
+  animation: dvBgDrift 18s ease-in-out infinite alternate;
+}
+
+/* Subtle matrix grid like Copilot */
+.copilot-grid {
+  position: absolute; inset: -20% -5% -5% -5%;
+  z-index: -1;
+  opacity: .35;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px;
+  mask-image: radial-gradient(70% 50% at 50% 40%, #000, transparent 75%);
+}
+
+/* Cursor spotlight (soft circle that follows the mouse) */
+.copilot-spotlight {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(220px 220px at var(--mx,50%) var(--my,50%),
+              color-mix(in srgb, var(--accent) 35%, transparent),
+              transparent 55%);
+  mix-blend-mode: screen;
+  transition: background-position .06s linear;
+}
+
+/* Make hero text large and legible */
+.hero-inner {
+  text-align: center;
+  max-width: 900px;
+  padding: 48px 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.hero-inner h1 {
+  font-family:'Roboto Slab',serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  margin: 10px 0 12px;
+}
+.hero-inner p {
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  margin: 0 auto 20px;
+  max-width: 720px;
+}
+.hero-cta {
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+}
+
+/* Buttons (primary/ghost like GitHub) */
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent-2));
+  color:#fff; border-color: color-mix(in srgb, var(--accent-2) 55%, transparent);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+
+/* Feature cards: gradient hairline border + glow on hover */
+.features-container .feature-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px;
+  background: color-mix(in srgb, var(--panel) 95%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 10px 26px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+/* make sure the card can host the pseudo-element */
+.features-container .feature-card {
+  position: relative;           /* <-- important */
+  overflow: hidden;             /* keeps glow inside rounded corners */
+}
+
+/* gradient border with glassy look */
+.features-container .feature-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;                  /* draw just outside for crisp edges */
+  border-radius: inherit;
+  padding: 1px;
+
+  /* your gradient border colors */
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 45%, transparent),
+    color-mix(in srgb, var(--accent-2) 35%, transparent)
+  );
+
+  /* mask so only the border ring shows */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#131212 0 0);           /* two solid masks */
+  -webkit-mask-composite: xor;           /* WebKit combine rule */
+  mask-composite: exclude;               /* Standard combine rule */
+
+  pointer-events: none;
+  opacity: .65;
+}
+
+.features-container .feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: transform .18s ease, box-shadow .25s ease;
+}
+.features-container .feature-card i {
+  font-size: 2.2em;
+  color: var(--accent-2);
+}
+
+/* Section dividers (Copilot-ish soft bands) */
+.section-band {
+  position: relative;
+  padding: 70px 0;
+}
+.section-band::before {
+  content:""; position:absolute; inset: 0;
+  background: radial-gradient(60% 50% at 50% 0%,
+    color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+  opacity: .5; pointer-events: none;
+}
+
+/* Keep cover image subdued behind the effects */
+.copilot-hero .cover {
+  opacity: .25;
+  mix-blend-mode: luminosity;
+  filter: grayscale(30%) contrast(110%);
+}
+
+/* Respect dark mode: ensure grid/spotlight/glass remain visible */
+:root[data-theme="dark"] .copilot-grid { opacity: .45; }
+:root[data-theme="dark"] .hero-inner { box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+
+
+/* ===== Feeding Advisor — Glass / Glossy Look ===== */
+
+#feeding .dv-panel {
+  background: linear-gradient(180deg, rgba(17,24,39,.72), rgba(17,24,39,.58));
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 22px;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  padding: 28px !important;
+}
+
+#feeding h2 {
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  letter-spacing: .2px;
+  margin-bottom: 18px;
+  color: #e6eefc;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+/* grid layout */
+#feeding .feed-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  max-width: 720px;
+  margin: 6px auto 0;
+  align-items: start;
+}
+
+/* field block */
+#feeding .feed-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+#feeding .feed-form label {
+  font-weight: 700;
+  color: #b9c6dd;
+  letter-spacing: .2px;
+}
+
+/* glossy inputs */
+#feeding .feed-form input,
+#feeding .feed-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  color: #eaf2ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 6px 14px rgba(0,0,0,.25);
+  outline: none;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .08s ease;
+}
+
+/* placeholder tint */
+#feeding .feed-form input::placeholder { color: #9fb0c9; opacity: .85; }
+
+/* focus glow */
+#feeding .feed-form input:focus,
+#feeding .feed-form select:focus {
+  border-color: rgba(99, 102, 241, .55);
+  box-shadow:
+    0 0 0 3px rgba(99,102,241,.25),
+    0 10px 30px -8px rgba(99,102,241,.35),
+    inset 0 1px 0 rgba(255,255,255,.15);
+  transform: translateY(-1px);
+}
+
+/* submit row */
+#feeding .feed-form .actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* glossy primary button with glow */
+#feeding .btn-primary {
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 40%),
+    linear-gradient(180deg, #3b82f6, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(37,99,235,.35),
+    0 2px 0 rgba(255,255,255,.15) inset;
+  transition: transform .08s ease, box-shadow .18s ease, filter .18s ease;
+}
+#feeding .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 36px rgba(37,99,235,.42),
+    0 2px 0 rgba(255,255,255,.18) inset;
+  filter: saturate(1.05);
+}
+#feeding .btn-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    0 8px 18px rgba(37,99,235,.35),
+    inset 0 2px 6px rgba(0,0,0,.25);
+}
+
+/* result text */
+#feeding .feed-result {
+  font-weight: 800;
+  color: #7dd3fc;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+
+/* mobile */
+@media (max-width: 640px) {
+  #feeding .feed-form { grid-template-columns: 1fr; }
+}
+/* --- Fix overlaps + dark-mode number steppers --- */
+
+/* Make sizing predictable so padding never pushes items over each other */
+#feeding .feed-form,
+#feeding .feed-form * { box-sizing: border-box; }
+
+/* Ensure grid always flows rows properly and stretches cells */
+#feeding .feed-form {
+  grid-auto-flow: row;
+  grid-auto-rows: minmax(min-content, auto);
+  align-items: stretch;
+}
+
+/* Prevent any child from exceeding its grid cell */
+#feeding .feed-form .field { min-width: 0; }
+#feeding .feed-form input,
+#feeding .feed-form select { width: 100%; min-width: 0; }
+
+/* Reduce the focus “lift” so fields don't visually collide */
+#feeding .feed-form input:focus,
+#feeding .feed-form select:focus {
+  transform: translateY(-0.5px); /* was -1px */
+}
+
+/* If you still see overlap, you can disable the lift entirely: */
+/*
+#feeding .feed-form input:focus,
+#feeding .feed-form select:focus { transform: none; }
+*/
+
+/* Keep result and button from crowding inputs */
+#feeding .feed-form .actions { margin-top: 10px; }
+
+/* Let browsers render controls for dark backgrounds */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:not([data-theme="dark"]) { color-scheme: light; }
+
+/* Improve WebKit number steppers contrast in dark mode */
+:root[data-theme="dark"] input[type="number"]::-webkit-outer-spin-button,
+:root[data-theme="dark"] input[type="number"]::-webkit-inner-spin-button {
+  filter: invert(1) opacity(.85);
+}
+
+/* Make sure number inputs actually keep native steppers */
+input[type="number"] { appearance: auto; -moz-appearance: auto; }
+
+/* Extra spacing so bubbles/fields never stack visually */
+#feeding .feed-form label { line-height: 1.25; }
+
+
+
+/* --- Select dropdown: Dark/Light readability fix --- */
+
+/* Tell the browser which color scheme to render native controls with */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:not([data-theme="dark"]) { color-scheme: light; }
+
+/* DARK MODE: force readable colors for the select and its options */
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] select option,
+:root[data-theme="dark"] select optgroup {
+  background-color: #0f172a !important;   /* slate-900 */
+  color: #e6eefc !important;              /* light text */
+}
+
+/* Some WebKit/Safari builds honor this for the closed text color */
+:root[data-theme="dark"] select {
+  -webkit-text-fill-color: #e6eefc;
+}
+
+/* Optional: highlight hovered/selected option in dark mode */
+:root[data-theme="dark"] select option:checked,
+:root[data-theme="dark"] select option:hover {
+  background-color: #1e293b !important;   /* slate-800 */
+  color: #e6eefc !important;
+}
+
+/* LIGHT MODE: make sure white dropdowns keep dark text */
+:root:not([data-theme="dark"]) select,
+:root:not([data-theme="dark"]) select option,
+:root:not([data-theme="dark"]) select optgroup {
+  background-color: #ffffff !important;
+  color: #0f172a !important;              /* slate-900 text */
+}
+
+/* Keep native arrows/controls visible */
+select { appearance: auto; -moz-appearance: auto; }
+
+
+
+/* ===== DailyVet Theme Switch — precise sizing & travel ===== */
+:root {
+  --dv-switch-w: 54px;          /* track width  */
+  --dv-switch-h: 28px;          /* track height */
+  --dv-switch-pad: 2px;         /* inner padding around ball */
+  --dv-ball-size: calc(var(--dv-switch-h) - (var(--dv-switch-pad) * 2));
+}
+
+.dv-theme-switch { display:inline-flex; align-items:center; margin-left:10px; }
+
+.dv-switch-input { position:absolute; opacity:0; pointer-events:none; }
+
+.dv-switch-label {
+  width: var(--dv-switch-w);
+  height: var(--dv-switch-h);
+  box-sizing: border-box;
+  border-radius: 999px;
+  position: relative;
+  padding: var(--dv-switch-pad);
+  cursor: pointer;
+  overflow: hidden;             /* keep ball inside */
+  background: #111;
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.25);
+  line-height: 1;
+}
+
+/* icons don't affect layout */
+.dv-switch-label i {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 12px; pointer-events: none;
+}
+.dv-switch-label .fa-moon { left: 6px;  color: #f1c40f; }
+.dv-switch-label .fa-sun  { right: 6px; color: #f39c12; }
+
+.dv-switch-ball {
+  position: absolute;
+  width: var(--dv-ball-size);
+  height: var(--dv-ball-size);
+  left: var(--dv-switch-pad);
+  top:  var(--dv-switch-pad);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.6);
+  transition: transform .2s ease;
+}
+
+/* exact travel distance = track - ball - both paddings */
+.dv-switch-input:checked + .dv-switch-label .dv-switch-ball {
+  transform: translateX(calc(var(--dv-switch-w) - var(--dv-ball-size) - (var(--dv-switch-pad) * 2)));
+}
+
+/* Dark track tint (optional) */
+:root[data-theme="dark"] .dv-switch-label { background:#0b1020; }
+
+/* ===== Theme-aware Navbar Overrides (place at end) ===== */
+
+/* Make nav use global tokens so dark mode applies */
+.dv-nav{
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-strong) 95%, transparent),
+    color-mix(in srgb, var(--bg) 85%, transparent)
+  );
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.dv-nav__glow{
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: .9;
+  filter: saturate(110%);
+}
+
+/* Center links; keep actions hard-right */
+.dv-nav__inner{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dv-links{
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.dv-actions{
+  margin-left: auto;                 /* pin to right edge */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Link colors follow theme */
+.dv-link{ color: var(--text-soft); }
+.dv-link:hover{ color: var(--text); }
+
+/* Active pill already uses accent; make it a hair lighter in dark for readability */
+:root[data-theme="dark"] .dv-active-pill{ opacity: .85; }
+
+/* Pretty select follows theme */
+.dv-select-wrap select{
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.dv-caret{
+  border-top-color: var(--text-soft);
+}
+
+/* Burger follows theme */
+.dv-burger{
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.dv-burger span{ background: var(--text-soft); }
+
+/* Mobile sheet also follows theme */
+.dv-mobile{
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-strong) 98%, transparent),
+                                     color-mix(in srgb, var(--bg) 92%, transparent));
+  border-bottom: 1px solid var(--border);
+}
+.dv-m-link{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.dv-m-link:hover{
+  color: var(--text);
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+}
+
+/* Language select + theme switch spacing on the far right */
+.dv-actions .dv-select-wrap select{ padding-right: 36px; }
+.dv-theme-switch{ margin-left: 6px; }

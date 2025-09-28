@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}QR Code Pet Tag • DailyVet{% endblock %}
+{% block content %}
+<section class="section-band">
+  <div class="dv-wrap dv-panel qr-box" style="text-align:center; padding:40px;">
+    <h2>Your Unique QR Code</h2>
+    <p>Refresh the page to generate a brand new digital ID for your animal.</p>
+    <img id="qrImage" src="{{ url_for('api_qr_unique') }}" alt="QR Code" style="width:200px; height:200px; margin:20px auto; display:block;">
+    <button class="btn" onclick="refreshQR()">Get New QR</button>
+  </div>
+</section>
+
+<script>
+  function refreshQR() {
+    const img = document.getElementById("qrImage");
+    img.src = "{{ url_for('api_qr_unique') }}?ts=" + Date.now();
+  }
+</script>
+{% endblock %}

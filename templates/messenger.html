@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — Messenger{% endblock %}
+{% block content %}
+<section class="dv-wrap">
+  <div class="dv-panel dv-gap">
+    <h2>DailyVet Messenger System</h2>
+    <div class="messenger-box">
+      <div class="messenger-header">Chat</div>
+      <div class="messenger-messages" id="chatBox">
+        <div class="msg them">Hello! This is DailyVet Messenger demo.</div>
+      </div>
+      <div class="messenger-input">
+        <input type="text" id="chatInput" placeholder="Type a message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+<!--    <a href="{{ url_for('features') }}" class="btn">Back</a>-->
+  </div>
+</section>
+{% endblock %}

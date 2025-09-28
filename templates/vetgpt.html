@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}VetGPT – Veterinary Assistant{% endblock %}
+{% block content %}
+<section class="dv-wrap">
+  <div class="dv-panel chat-wrap" style="max-width:900px;margin:32px auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.06);border:1px solid #eee;">
+    <h1>VetGPT</h1>
+    <p id="modeBadge" class="muted" style="color:#64748b;font-size:.92rem;"></p>
+
+    <p class="muted" style="color:#64748b;font-size:.92rem;">
+      Ask about clinic services, hours, pricing, species handled, vaccinations, deworming schedules, emergency steps, etc.
+      <strong>Medical emergencies → contact a licensed vet immediately.</strong>
+    </p>
+
+    <div id="chatLog" class="chat-log" style="height:420px;overflow:auto;background:#f9fafb;border:1px solid #eef2f7;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+      <div class="bubble bot" style="max-width:75%;padding:10px 12px;border-radius:12px;line-height:1.35;align-self:flex-start;background:#eef6ff;color:#19324f;border-top-left-radius:4px;border:1px solid #dbeafe;">
+        Hi! I’m VetGPT. How can I help about the clinic today?
+      </div>
+    </div>
+
+    <form id="vetgptForm" class="row" style="display:flex;gap:8px;margin-top:12px;">
+      <input id="msgInput" placeholder="Type your question…" autocomplete="off"
+             style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px">
+      <button id="sendBtn" type="submit"
+              style="padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:700;cursor:pointer">
+        Send
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Show running mode (AI vs Rules)
+  fetch('{{ url_for("vetgpt_mode") }}')
+    .then(r => r.json())
+    .then(d => { document.getElementById('modeBadge').textContent = (d.mode === 'ai') ? 'Mode: AI' : 'Mode: Rules'; })
+    .catch(() => { document.getElementById('modeBadge').textContent = 'Mode: Unknown'; });
+
+  // Single clean submit handler
+  document.getElementById('vetgptForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await sendVetGPT();
+  });
+
+  async function sendVetGPT(){
+    const box = document.getElementById('chatLog');
+    const input = document.getElementById('msgInput');
+    const text = (input.value || '').trim();
+    if (!text) return;
+
+    // user bubble
+    const me = document.createElement('div');
+    me.className = 'bubble me';
+    me.style.cssText = 'max-width:75%;padding:10px 12px;border-radius:12px;line-height:1.35;align-self:flex-end;background:#4a90e2;color:#fff;border-top-right-radius:4px;';
+    me.textContent = text;
+    box.appendChild(me);
+    box.scrollTop = box.scrollHeight;
+    input.value = '';
+
+    try {
+      const res = await fetch('{{ url_for("api_vetgpt") }}', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+
+      const bot = document.createElement('div');
+      bot.className = 'bubble bot';
+      bot.style.cssText = 'max-width:75%;padding:10px 12px;border-radius:12px;line-height:1.35;align-self:flex-start;background:#eef6ff;color:#19324f;border-top-left-radius:4px;border:1px solid #dbeafe;';
+      bot.textContent = data.ok ? (data.reply || '…') : (data.error || 'Sorry, something went wrong.');
+      box.appendChild(bot);
+      box.scrollTop = box.scrollHeight;
+    } catch (e) {
+      const bot = document.createElement('div');
+      bot.className = 'bubble bot';
+      bot.style.cssText = 'max-width:75%;padding:10px 12px;border-radius:12px;line-height:1.35;align-self:flex-start;background:#eef6ff;color:#19324f;border-top-left-radius:4px;border:1px solid #dbeafe;';
+      bot.textContent = 'Network error.';
+      box.appendChild(bot);
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+</script>
+{% endblock %}

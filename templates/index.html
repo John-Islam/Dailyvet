@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — Home{% endblock %}
+{% block content %}
+
+<header class="hero copilot-hero">
+  <div class="copilot-bg">
+    <div class="copilot-grid"></div>
+    <div class="copilot-spotlight"></div>
+  </div>
+
+  <img class="cover" src="{{ url_for('static', filename='img/dailyvet-cover.jpeg') }}" alt="DailyVet Cover" />
+
+  <div class="hero-inner">
+    <div id="logo">
+      <img src="{{ url_for('static', filename='img/#') }}" alt="DailyVet Logo">
+    </div>
+    <h1 id="heroTitle"></h1>
+    <p id="heroSubtitle"></p>
+    <div class="hero-cta">
+      <a href="{{ url_for('features') }}" class="btn btn-primary" id="tryNowBtn"></a>
+      <a href="/vetgpt" class="btn btn-ghost">Ask VetGPT</a>
+    </div>
+  </div>
+</header>
+
+<section class="intro dv-wrap">
+  <div class="dv-panel dv-gap">
+    <p id="introText"></p>
+  </div>
+</section>
+
+<section class="demo dv-wrap">
+  <div class="dv-panel dv-gap">
+    <h2 id="demoTitle"></h2>
+    <p id="demoSubtitle"></p>
+  </div>
+</section>
+
+{% endblock %}

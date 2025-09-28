@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}DailyVet — AI Detection{% endblock %}
+{% block content %}
+<section class="dv-wrap">
+  <div class="dv-panel dv-gap" style="max-width:900px;margin:40px auto;">
+    <h1>AI Detection</h1>
+    <p>Upload an animal photo. The server will analyze and show detections.</p>
+    {% if error %}<div style="color:#c0392b;font-weight:600;">{{ error }}</div>{% endif %}
+    <form action="/detect" method="post" enctype="multipart/form-data" style="margin-top:16px;">
+      <input type="file" name="photo" accept="image/*" required>
+      <button type="submit">Analyze</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

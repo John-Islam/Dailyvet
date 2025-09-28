@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}DailyVet{% endblock %}</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+ <!-- Theme boot: set dark immediately + disable transitions during first paint -->
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('dv-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme','dark');
+      }
+    } catch (e) {}
+    // prevent animations/transition flash until page is ready
+    document.documentElement.classList.add('dv-preload');
+  })();
+</script>
+
+<!-- Minimal critical styles so first paint is already dark -->
+<style>
+  html.dv-preload * { transition: none !important; }
+  html[data-theme="dark"] { background:#0b1220; }
+  html[data-theme="dark"] body { background:#0b1220; color:#e2e8f0; }
+</style>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<nav class="dv-nav">
+  <div class="dv-nav__glow"></div>
+
+  <div class="dv-nav__inner">
+    <!-- Left: brand -->
+    <a href="{{ url_for('home') }}" class="dv-brand" aria-label="DailyVet Home">
+      <span class="dv-logo">
+        <img src="{{ url_for('static', filename='img/#') }}" alt="DailyVet Logo">
+      </span>
+      <span class="dv-brand-text">DailyVet</span>
+    </a>
+
+    <!-- Center: links -->
+    <ul class="dv-links" role="menubar">
+      <li role="none">
+        <a role="menuitem"
+           class="dv-link {% if active=='home' %}is-active{% endif %}"
+           href="{{ url_for('home') }}">Home</a>
+      </li>
+      <li role="none">
+        <a role="menuitem"
+           class="dv-link {% if active=='features' %}is-active{% endif %}"
+           href="{{ url_for('features') }}">Features</a>
+      </li>
+      <li role="none">
+        <a role="menuitem"
+           class="dv-link {% if active=='how' %}is-active{% endif %}"
+           href="{{ url_for('how') }}">How It Works</a>
+      </li>
+      <li role="none">
+        <a role="menuitem"
+           class="dv-link {% if active=='about' %}is-active{% endif %}"
+           href="{{ url_for('about') }}">About Us</a>
+      </li>
+      <span class="dv-active-pill" aria-hidden="true"></span>
+    </ul>
+
+    <!-- Right: language + theme + burger -->
+    <div class="dv-actions">
+      <div class="dv-select-wrap">
+        <select id="languageSelect" onchange="changeLanguage()" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+        </select>
+        <span class="dv-caret"></span>
+      </div>
+
+      <!-- Theme switch -->
+<div class="dv-theme-switch">
+  <input type="checkbox" id="themeSwitch" class="dv-switch-input" aria-label="Toggle dark mode">
+  <label for="themeSwitch" class="dv-switch-label">
+    <i class="fas fa-moon" aria-hidden="true"></i>
+    <i class="fas fa-sun" aria-hidden="true"></i>
+    <span class="dv-switch-ball"></span>
+  </label>
+</div>
+
+      <button class="dv-burger" aria-label="Menu" aria-expanded="false" aria-controls="dvMobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile sheet -->
+  <div id="dvMobileMenu" class="dv-mobile">
+    <div class="dv-blob" aria-hidden="true"></div>
+    <a href="{{ url_for('home') }}"     class="dv-m-link {% if active=='home' %}is-active{% endif %}">Home</a>
+    <a href="{{ url_for('features') }}" class="dv-m-link {% if active=='features' %}is-active{% endif %}">Features</a>
+    <a href="{{ url_for('how') }}"      class="dv-m-link {% if active=='how' %}is-active{% endif %}">How It Works</a>
+    <a href="{{ url_for('about') }}"    class="dv-m-link {% if active=='about' %}is-active{% endif %}">About Us</a>
+  </div>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>&copy; 2025 DailyVet. Follow us on
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </p>
+</footer>
+
+<!-- JS -->
+<script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
